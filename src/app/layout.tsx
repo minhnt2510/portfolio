@@ -12,9 +12,9 @@ import "@fontsource/space-grotesk/600.css";
 import "@fontsource/space-grotesk/700.css";
 
 export const metadata: Metadata = {
-  title: "Tấn Minh Nguyễn | All About Me",
+  title: "Nguyễn Tấn Minh | All About Me",
   description:
-    "Personal website của Tấn Minh Nguyễn: hành trình học IT, kỹ năng, project và định hướng phát triển Web/App Developer.",
+    "Personal website của Nguyễn Tấn Minh: hành trình học IT, kỹ năng, project và định hướng phát triển Web/App Developer.",
 };
 
 export default function RootLayout({

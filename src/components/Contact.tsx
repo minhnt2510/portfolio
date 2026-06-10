@@ -1,6 +1,14 @@
 import type { FormEvent, HTMLInputTypeAttribute, ReactNode } from "react";
 import { useState } from "react";
-import { FolderGit2, Mail, MessageSquareText, Phone } from "lucide-react";
+import {
+  FolderGit2,
+  Globe,
+  Link2,
+  Mail,
+  MapPin,
+  MessageSquareText,
+  Phone,
+} from "lucide-react";
 import type { ProfileData } from "@/data/profile";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
@@ -16,7 +24,7 @@ export function Contact({ id, profile }: ContactProps) {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setStatus(
-      "Form đang ở chế độ UI-only. Bạn có thể kết nối API/email service sau để nhận liên hệ thật."
+      "Form đang ở chế độ UI-only. Bạn có thể kết nối API/email service sau để nhận liên hệ thật.",
     );
   };
 
@@ -32,12 +40,18 @@ export function Contact({ id, profile }: ContactProps) {
         </Reveal>
 
         <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-          <Reveal className="grid gap-4">
+          <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             <ContactCard
               icon={<Phone className="size-4" />}
               title="Số điện thoại"
               content={profile.phone}
-              link={`tel:${profile.phone}`}
+              link={`tel:${profile.phone.replace(/\s/g, "")}`}
+            />
+            <ContactCard
+              icon={<Mail className="size-4" />}
+              title="Email"
+              content={profile.email}
+              link={`mailto:${profile.email}`}
             />
             <ContactCard
               icon={<FolderGit2 className="size-4" />}
@@ -46,10 +60,22 @@ export function Contact({ id, profile }: ContactProps) {
               link={profile.github}
             />
             <ContactCard
-              icon={<Mail className="size-4" />}
-              title="Email"
-              content={profile.email}
-              link={`mailto:${profile.email}`}
+              icon={<Link2 className="size-4" />}
+              title="LinkedIn"
+              content="linkedin.com/in/1000kgminh"
+              link={profile.linkedin}
+            />
+            <ContactCard
+              icon={<Globe className="size-4" />}
+              title="Portfolio"
+              content="tanminh.pages.dev"
+              link={profile.portfolio}
+            />
+            <ContactCard
+              icon={<MapPin className="size-4" />}
+              title="Location"
+              content={profile.location}
+              link={`https://maps.google.com/?q=${encodeURIComponent(profile.location)}`}
             />
           </Reveal>
 
@@ -68,7 +94,11 @@ export function Contact({ id, profile }: ContactProps) {
                   placeholder="name@example.com"
                 />
               </div>
-              <FormField label="Chủ đề" name="subject" placeholder="Chủ đề trao đổi" />
+              <FormField
+                label="Chủ đề"
+                name="subject"
+                placeholder="Chủ đề trao đổi"
+              />
               <label className="block space-y-2">
                 <span className="text-sm font-medium text-[var(--text-primary)]">
                   Nội dung
@@ -80,12 +110,17 @@ export function Contact({ id, profile }: ContactProps) {
                   className="w-full rounded-xl border border-[var(--surface-border)] bg-[var(--surface-muted)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition focus:border-[var(--accent)]"
                 />
               </label>
-              <button type="submit" className="btn-primary inline-flex items-center gap-2">
+              <button
+                type="submit"
+                className="btn-primary inline-flex items-center gap-2"
+              >
                 <MessageSquareText className="size-4" />
                 Gửi tin nhắn
               </button>
               {status && (
-                <p className="text-xs leading-relaxed text-[var(--text-dim)]">{status}</p>
+                <p className="text-xs leading-relaxed text-[var(--text-dim)]">
+                  {status}
+                </p>
               )}
             </form>
           </Reveal>
@@ -119,7 +154,9 @@ function ContactCard({
       <p className="mt-4 text-xs uppercase tracking-[0.12em] text-[var(--text-dim)]">
         {title}
       </p>
-      <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">{content}</p>
+      <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">
+        {content}
+      </p>
     </a>
   );
 }
@@ -137,7 +174,9 @@ function FormField({
 }) {
   return (
     <label className="block space-y-2">
-      <span className="text-sm font-medium text-[var(--text-primary)]">{label}</span>
+      <span className="text-sm font-medium text-[var(--text-primary)]">
+        {label}
+      </span>
       <input
         type={type}
         name={name}

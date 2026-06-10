@@ -29,16 +29,16 @@ export const journey: JourneyItem[] = [
   },
   {
     year: "2025",
-    title: "Xây các project cá nhân trên web/mobile",
+    title: "Microservices, Docker & DevOps",
     description:
-      "Phát triển nhiều project trên ReactJS, React Native, NodeJS để tăng kinh nghiệm triển khai end-to-end.",
-    tags: ["React Native", "MongoDB", "SQL"],
+      "Xây dựng hệ thống microservices với RabbitMQ, Redis, Docker Compose. Triển khai CI/CD pipeline và làm việc với AWS S3, JWT auth nâng cao.",
+    tags: ["Microservices", "Docker", "RabbitMQ", "Redis", "CI/CD"],
   },
   {
-    year: "Hiện tại",
-    title: "Đào sâu hệ thống và khả năng sản phẩm",
+    year: "2026",
+    title: "Full-stack products & Cloud deployment",
     description:
-      "Tiếp tục học backend, database và kiến trúc frontend để xây sản phẩm ổn định, mượt và có thể mở rộng lâu dài.",
-    tags: ["Architecture", "Scalability", "Product Mindset"],
+      "Hoàn thiện nhiều sản phẩm full-stack: Twitter Social, Vehicle Rental, ViVibe Clone. Deploy production trên Cloudflare Pages, Workers và tối ưu quy trình DevOps.",
+    tags: ["Full-Stack", "Cloud", "Production", "SaaS"],
   },
 ];

@@ -13,9 +13,7 @@ export function CVSection({ id, profile }: CVSectionProps) {
   const handleCVAction = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!profile.cvReady) {
       event.preventDefault();
-      window.alert(
-        "CV đang được cập nhật. Hãy thêm file PDF vào /public/cv rồi bật cvReady trong data/profile.ts."
-      );
+      window.alert("CV đang được cập nhật.");
     }
   };
 
@@ -30,13 +28,6 @@ export function CVSection({ id, profile }: CVSectionProps) {
                 title="CV gọn gàng để chia sẻ khi cần"
                 description="Section này không đặt nặng tuyển dụng, chỉ giữ một điểm truy cập nhanh để bạn chủ động chia sẻ khi cần."
               />
-              <p className="mt-4 text-sm text-[var(--text-dim)]">
-                Ghi chú: đặt file tại{" "}
-                <code className="rounded bg-[var(--surface-muted)] px-1 py-0.5">
-                  /public/cv/tan-minh-nguyen-cv.pdf
-                </code>{" "}
-                rồi đổi <code>cvReady</code> thành <code>true</code>.
-              </p>
             </div>
 
             <div className="flex flex-wrap gap-3">

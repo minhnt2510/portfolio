@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CircleUserRound, FolderGit2, Mail } from "lucide-react";
+import { ArrowUpRight, CircleUserRound, FolderGit2, Link2, Mail } from "lucide-react";
 import type { ProfileData } from "@/data/profile";
 import { Reveal } from "@/components/Reveal";
 
@@ -49,6 +49,14 @@ export function Hero({ id, profile }: HeroProps) {
               className="btn-secondary inline-flex items-center gap-2"
             >
               GitHub <FolderGit2 className="size-4" />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary inline-flex items-center gap-2"
+            >
+              LinkedIn <Link2 className="size-4" />
             </a>
           </div>
 

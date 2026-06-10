@@ -1,4 +1,12 @@
-import { Code2, Database, FolderGit2, Layers3, Smartphone } from "lucide-react";
+import {
+  Cloud,
+  Code2,
+  Container,
+  Database,
+  FolderGit2,
+  Layers3,
+  Smartphone,
+} from "lucide-react";
 import type { SkillGroup, SkillItem } from "@/data/skills";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
@@ -14,12 +22,13 @@ const levelWidth: Record<SkillItem["familiarity"], string> = {
   Growing: "w-1/2",
 };
 
-const categoryIcons = {
+const categoryIcons: Record<SkillGroup["category"], React.ReactNode> = {
   Frontend: <Code2 className="size-4" />,
   Backend: <Layers3 className="size-4" />,
   Database: <Database className="size-4" />,
+  DevOps: <Container className="size-4" />,
+  "Cloud & Tools": <Cloud className="size-4" />,
   Mobile: <Smartphone className="size-4" />,
-  Tools: <FolderGit2 className="size-4" />,
 };
 
 export function Skills({ id, groups }: SkillsProps) {

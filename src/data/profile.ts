@@ -20,6 +20,9 @@ export type ProfileData = {
   tagline: string;
   intro: string;
   github: string;
+  linkedin: string;
+  portfolio: string;
+  location: string;
   email: string;
   avatar: string;
   cvPath: string;
@@ -42,34 +45,37 @@ export const navLinks: NavItem[] = [
 ];
 
 export const profile: ProfileData = {
-  name: "Tấn Minh Nguyễn",
+  name: "Nguyễn Tấn Minh",
   birthDate: "25/10/2004",
   hometown: "Quảng Ngãi",
   currentCity: "TP. Hồ Chí Minh",
-  phone: "0794887283",
+  phone: "+84 867 115 183",
   university: "Đại học Công nghiệp TP. Hồ Chí Minh",
   studyPeriod: "2022 - 2026",
-  focus: "Web/App Developer",
+  focus: "Full-Stack Web Developer",
   tagline:
-    "Sinh viên IT đang xây dựng sản phẩm số bằng web và mobile, tập trung vào trải nghiệm mượt, thực tế và dễ mở rộng.",
+    "Full-stack developer xây dựng hệ thống web từ frontend đến backend, microservices, CI/CD và cloud deployment.",
   intro:
-    "Mình theo đuổi hướng phát triển full product: từ giao diện tới API, từ ý tưởng tới bản chạy được.",
+    "Mình theo đuổi hướng phát triển full product: từ giao diện tới API, từ monolith tới microservices, từ ý tưởng tới production.",
   github: "https://github.com/minhnt2510",
+  linkedin: "https://linkedin.com/in/1000kgminh",
+  portfolio: "https://tanminh.pages.dev",
+  location: "Ho Chi Minh City, Vietnam",
   // Update email after creating your personal mailbox for this site.
-  email: "youremail@example.com",
+  email: "tanminh.office183@gmail.com",
   // Update this path after adding your photo in /public/images.
-  avatar: "",
-  // Put your CV file at /public/cv/tan-minh-nguyen-cv.pdf and set cvReady: true.
-  cvPath: "/cv/tan-minh-nguyen-cv.pdf",
+  avatar: "/images/avatar.jpg",
+  // Current CV is stored in /public/images/tan-minh-nguyen-cv.pdf.
+  cvPath: "/images/tan-minh-nguyen-cv.pdf",
   cvReady: false,
   aboutParagraphs: [
-    "Mình là Tấn Minh, sinh viên IT đang học và phát triển từng ngày theo hướng Web/App Developer. Mình thích cảm giác biến một ý tưởng trên giấy thành sản phẩm chạy thực tế, có người dùng thật.",
-    "Điểm mình dành nhiều thời gian là xây UI sạch, trải nghiệm mượt và kiến trúc đủ rõ để scale. Song song đó, mình cũng học backend và database để không chỉ làm được phần nhìn mà còn hiểu được phần lõi của hệ thống.",
+    "Mình là Tấn Minh, sinh viên IT năm cuối đang phát triển theo hướng Full-Stack Web Developer. Mình thích cảm giác biến một ý tưởng trên giấy thành sản phẩm chạy thực tế, có người dùng thật.",
+    "Điểm mình dành nhiều thời gian là xây UI sạch với React, kiến trúc backend rõ ràng với Node.js/Express, và tổ chức hệ thống microservices với Docker, RabbitMQ và Redis. Mình cũng đã triển khai CI/CD pipeline và làm việc với AWS S3, JWT authentication, OAuth 2.0.",
   ],
   quickStats: [
-    { label: "Hiện sống tại", value: "TP. Hồ Chí Minh" },
+    { label: "Hiện sống tại", value: "Ho Chi Minh City, Vietnam" },
     { label: "Trường", value: "IUH - Đại học Công nghiệp TP.HCM" },
-    { label: "Định hướng", value: "Web/App Developer" },
+    { label: "Định hướng", value: "Full-Stack Web Developer" },
   ],
   personalSide: [
     "Đang nâng cấp tư duy frontend architecture để code dễ bảo trì hơn.",
