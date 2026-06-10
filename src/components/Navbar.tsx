@@ -1,6 +1,7 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { Menu, MoonStar, SunMedium, X } from "lucide-react";
+import { motion } from "framer-motion";
 import type { NavItem } from "@/data/profile";
 
 export type ThemeMode = "dark" | "light";
@@ -23,22 +24,32 @@ function NavItems({
 }) {
   return (
     <>
-      {links.map((link) => (
-        <a
-          key={link.id}
-          href={`#${link.id}`}
-          onClick={onClick}
-          aria-current={activeSection === link.id ? "page" : undefined}
-          className={clsx(
-            "rounded-full px-3 py-2 text-xs font-medium tracking-wide transition-all duration-300",
-            activeSection === link.id
-              ? "bg-[var(--accent)] text-white shadow-[0_8px_22px_-10px_rgba(80,121,255,0.85)]"
-              : "text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text-primary)]"
-          )}
-        >
-          {link.label}
-        </a>
-      ))}
+      {links.map((link) => {
+        const isActive = activeSection === link.id;
+        return (
+          <a
+            key={link.id}
+            href={`#${link.id}`}
+            onClick={onClick}
+            aria-current={isActive ? "page" : undefined}
+            className={clsx(
+              "relative rounded-full px-3 py-2 text-xs font-medium tracking-wide transition-colors duration-300",
+              isActive
+                ? "text-white"
+                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            )}
+          >
+            {isActive && (
+              <motion.div
+                layoutId="nav-pill"
+                className="absolute inset-0 -z-10 rounded-full bg-[var(--accent)] shadow-[0_8px_22px_-10px_rgba(80,121,255,0.85)]"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              />
+            )}
+            <span className="relative z-10">{link.label}</span>
+          </a>
+        );
+      })}
     </>
   );
 }

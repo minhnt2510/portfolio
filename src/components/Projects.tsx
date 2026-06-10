@@ -2,6 +2,7 @@ import { ArrowUpRight, CodeXml, ExternalLink, Rocket, Star } from "lucide-react"
 import type { ProjectItem } from "@/data/projects";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
+import { MagneticCard } from "@/components/Effects";
 
 type ProjectsProps = {
   id: string;
@@ -22,16 +23,13 @@ export function Projects({ id, items }: ProjectsProps) {
 
         <div className="grid gap-5 md:grid-cols-2">
           {items.map((project, index) => (
-            <Reveal
-              key={project.name}
-              delay={index * 0.05}
-              className={`group glass rounded-3xl p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-32px_rgba(91,130,255,0.8)] ${
-                project.featured
-                  ? "ring-1 ring-[var(--accent)]/20"
-                  : ""
-              }`}
-            >
-              <div className="mb-4 flex items-center justify-between gap-3">
+            <Reveal key={project.name} delay={index * 0.05}>
+              <MagneticCard
+                className={`group h-full flex flex-col glass rounded-3xl p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-32px_rgba(91,130,255,0.8)] ${
+                  project.featured ? "ring-1 ring-[var(--accent)]/20" : ""
+                }`}
+              >
+                <div className="mb-4 flex items-center justify-between gap-3">
                 <span className="inline-flex size-9 items-center justify-center rounded-xl border border-[var(--surface-border)] bg-[var(--surface-muted)] text-[var(--accent)]">
                   <CodeXml className="size-4" />
                 </span>
@@ -89,6 +87,7 @@ export function Projects({ id, items }: ProjectsProps) {
                   </span>
                 )}
               </div>
+              </MagneticCard>
             </Reveal>
           ))}
         </div>

@@ -12,6 +12,7 @@ import {
 import type { ProfileData } from "@/data/profile";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
+import { MagneticCard } from "@/components/Effects";
 
 type ContactProps = {
   id: string;
@@ -79,8 +80,9 @@ export function Contact({ id, profile }: ContactProps) {
             />
           </Reveal>
 
-          <Reveal delay={0.08} className="glass rounded-3xl p-6 md:p-7">
-            <form className="space-y-4" onSubmit={handleSubmit}>
+          <Reveal delay={0.08}>
+            <MagneticCard className="glass rounded-3xl p-6 md:p-7">
+              <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid gap-4 md:grid-cols-2">
                 <FormField
                   label="Tên của bạn"
@@ -123,6 +125,7 @@ export function Contact({ id, profile }: ContactProps) {
                 </p>
               )}
             </form>
+            </MagneticCard>
           </Reveal>
         </div>
       </div>
@@ -142,13 +145,14 @@ function ContactCard({
   link: string;
 }) {
   return (
-    <a
-      href={link}
-      target={link.startsWith("http") ? "_blank" : undefined}
-      rel={link.startsWith("http") ? "noreferrer" : undefined}
-      className="glass rounded-2xl p-5 transition hover:-translate-y-0.5"
-    >
-      <div className="inline-flex size-9 items-center justify-center rounded-xl border border-[var(--surface-border)] bg-[var(--surface-muted)] text-[var(--accent)]">
+    <MagneticCard className="glass h-full rounded-2xl">
+      <a
+        href={link}
+        target={link.startsWith("http") ? "_blank" : undefined}
+        rel={link.startsWith("http") ? "noreferrer" : undefined}
+        className="block h-full p-5 transition hover:-translate-y-0.5 rounded-[inherit]"
+      >
+        <div className="inline-flex size-9 items-center justify-center rounded-xl border border-[var(--surface-border)] bg-[var(--surface-muted)] text-[var(--accent)]">
         {icon}
       </div>
       <p className="mt-4 text-xs uppercase tracking-[0.12em] text-[var(--text-dim)]">
@@ -157,7 +161,8 @@ function ContactCard({
       <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">
         {content}
       </p>
-    </a>
+      </a>
+    </MagneticCard>
   );
 }
 

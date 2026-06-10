@@ -3,6 +3,7 @@ import { Download, Eye, FileText } from "lucide-react";
 import type { ProfileData } from "@/data/profile";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
+import { MagneticCard } from "@/components/Effects";
 
 type CVSectionProps = {
   id: string;
@@ -20,8 +21,9 @@ export function CVSection({ id, profile }: CVSectionProps) {
   return (
     <section id={id} className="section-pad">
       <div className="section-wrap">
-        <Reveal className="glass rounded-3xl p-6 md:p-8">
-          <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+        <Reveal>
+          <MagneticCard className="glass rounded-3xl p-6 md:p-8">
+            <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
             <div>
               <SectionTitle
                 eyebrow="CV"
@@ -53,7 +55,8 @@ export function CVSection({ id, profile }: CVSectionProps) {
                 {profile.cvReady ? "CV đã sẵn sàng" : "CV placeholder"}
               </span>
             </div>
-          </div>
+            </div>
+          </MagneticCard>
         </Reveal>
       </div>
     </section>

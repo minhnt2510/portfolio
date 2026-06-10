@@ -1,6 +1,7 @@
 import { Lightbulb, Puzzle, ScanEye, WandSparkles } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
+import { MagneticCard } from "@/components/Effects";
 
 type FunFactsProps = {
   id: string;
@@ -29,14 +30,14 @@ export function FunFacts({ id, items }: FunFactsProps) {
         <div className="grid gap-4 md:grid-cols-2">
           {items.map((fact, index) => (
             <Reveal key={fact} delay={index * 0.05}>
-              <article className="glass rounded-2xl p-5">
+              <MagneticCard className="glass h-full rounded-2xl p-5">
                 <div className="inline-flex size-9 items-center justify-center rounded-xl border border-[var(--surface-border)] bg-[var(--surface-muted)] text-[var(--accent)]">
                   {icons[index % icons.length]}
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
                   {fact}
                 </p>
-              </article>
+              </MagneticCard>
             </Reveal>
           ))}
         </div>

@@ -2,6 +2,7 @@ import { Flag, GraduationCap, Rocket } from "lucide-react";
 import type { JourneyItem } from "@/data/journey";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
+import { MagneticCard } from "@/components/Effects";
 
 type JourneyProps = {
   id: string;
@@ -37,7 +38,7 @@ export function Journey({ id, items }: JourneyProps) {
                       : "sm:col-start-2 sm:pl-12 sm:text-left"
                   }
                 >
-                  <div className="glass ml-12 rounded-2xl p-5 sm:ml-0">
+                  <MagneticCard className="glass ml-12 rounded-2xl p-5 sm:ml-0">
                     <p className="text-xs font-semibold tracking-[0.14em] text-[var(--accent)] uppercase">
                       {item.year}
                     </p>
@@ -61,7 +62,7 @@ export function Journey({ id, items }: JourneyProps) {
                         </span>
                       ))}
                     </div>
-                  </div>
+                  </MagneticCard>
                 </div>
 
                 <div className="absolute top-8 left-2.5 sm:left-1/2 sm:-translate-x-1/2">

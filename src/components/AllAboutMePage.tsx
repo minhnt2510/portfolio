@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { CVSection } from "@/components/CVSection";
 import { Education } from "@/components/Education";
+import { AnimatedBackground, CursorGlow } from "@/components/Effects";
 import { Footer } from "@/components/Footer";
 import { FunFacts } from "@/components/FunFacts";
 import { Hero } from "@/components/Hero";
@@ -36,40 +37,62 @@ export function AllAboutMePage() {
     window.localStorage.setItem("theme", theme);
   }, [theme]);
 
+  // Scroll-position-based active section detection.
+  // This replaces the old IntersectionObserver approach which couldn't
+  // handle short sections (Education, CV, etc.) reliably.
+  const rafId = useRef<number>(0);
+
+  const detectActiveSection = useCallback(() => {
+    const scrollY = window.scrollY;
+    const viewportHeight = window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
+
+    // If we're near the bottom, activate the last section
+    if (scrollY + viewportHeight >= docHeight - 60) {
+      setActiveSection(sectionIds[sectionIds.length - 1]);
+      return;
+    }
+
+    // Find the section whose top is closest to viewport center
+    const viewportCenter = scrollY + viewportHeight * 0.38;
+    let closest = sectionIds[0];
+    let closestDist = Infinity;
+
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      const elTop = rect.top + scrollY;
+      const elCenter = elTop + rect.height / 2;
+      const dist = Math.abs(elCenter - viewportCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closest = id;
+      }
+    }
+    setActiveSection(closest);
+  }, [sectionIds]);
+
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
+    const onScroll = () => {
+      cancelAnimationFrame(rafId.current);
+      rafId.current = requestAnimationFrame(detectActiveSection);
+    };
 
-    sectionIds.forEach((id) => {
-      const sectionElement = document.getElementById(id);
-      if (!sectionElement) return;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(id);
-          }
-        },
-        {
-          rootMargin: "-35% 0px -45% 0px",
-          threshold: 0.2,
-        }
-      );
-
-      observer.observe(sectionElement);
-      observers.push(observer);
-    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // Run once on mount
+    detectActiveSection();
 
     return () => {
-      observers.forEach((observer) => observer.disconnect());
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(rafId.current);
     };
-  }, [sectionIds]);
+  }, [detectActiveSection]);
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors duration-500">
-      <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute top-[-16rem] left-[-8rem] h-[30rem] w-[30rem] rounded-full bg-[var(--accent)] opacity-20 blur-[120px]" />
-        <div className="absolute right-[-12rem] bottom-[-12rem] h-[32rem] w-[32rem] rounded-full bg-[var(--accent-2)] opacity-20 blur-[130px]" />
-      </div>
+      <AnimatedBackground />
+      <CursorGlow />
 
       <Navbar
         links={navLinks}

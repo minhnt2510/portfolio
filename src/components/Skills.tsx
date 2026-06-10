@@ -10,6 +10,7 @@ import {
 import type { SkillGroup, SkillItem } from "@/data/skills";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
+import { MagneticCard } from "@/components/Effects";
 
 type SkillsProps = {
   id: string;
@@ -45,39 +46,37 @@ export function Skills({ id, groups }: SkillsProps) {
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {groups.map((group, index) => (
-            <Reveal
-              key={group.category}
-              delay={index * 0.04}
-              className="glass rounded-2xl p-5"
-            >
-              <div className="mb-4 flex items-center gap-2">
-                <span className="inline-flex size-8 items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-muted)] text-[var(--accent)]">
-                  {categoryIcons[group.category]}
-                </span>
-                <h3 className="text-base font-semibold text-[var(--text-primary)]">
-                  {group.category}
-                </h3>
-              </div>
+            <Reveal key={group.category} delay={index * 0.04}>
+              <MagneticCard className="glass h-full rounded-2xl p-5">
+                <div className="mb-4 flex items-center gap-2">
+                  <span className="inline-flex size-8 items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-muted)] text-[var(--accent)]">
+                    {categoryIcons[group.category]}
+                  </span>
+                  <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                    {group.category}
+                  </h3>
+                </div>
 
-              <div className="space-y-4">
-                {group.skills.map((skill) => (
-                  <div key={skill.name}>
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-sm font-medium text-[var(--text-primary)]">
-                        {skill.name}
-                      </p>
-                      <span className="rounded-full border border-[var(--surface-border)] px-2 py-0.5 text-[10px] uppercase tracking-[0.09em] text-[var(--text-dim)]">
-                        {skill.familiarity}
-                      </span>
+                <div className="space-y-4">
+                  {group.skills.map((skill) => (
+                    <div key={skill.name}>
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-sm font-medium text-[var(--text-primary)]">
+                          {skill.name}
+                        </p>
+                        <span className="rounded-full border border-[var(--surface-border)] px-2 py-0.5 text-[10px] uppercase tracking-[0.09em] text-[var(--text-dim)]">
+                          {skill.familiarity}
+                        </span>
+                      </div>
+                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--surface-muted)]">
+                        <div
+                          className={`h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] ${levelWidth[skill.familiarity]}`}
+                        />
+                      </div>
                     </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--surface-muted)]">
-                      <div
-                        className={`h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] ${levelWidth[skill.familiarity]}`}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              </MagneticCard>
             </Reveal>
           ))}
         </div>

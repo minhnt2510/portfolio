@@ -2,6 +2,7 @@ import { GraduationCap, NotebookPen } from "lucide-react";
 import type { ProfileData } from "@/data/profile";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
+import { MagneticCard } from "@/components/Effects";
 
 type EducationProps = {
   id: string;
@@ -20,8 +21,9 @@ export function Education({ id, profile }: EducationProps) {
           />
         </Reveal>
 
-        <Reveal className="glass rounded-3xl p-6 md:p-8">
-          <div className="grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
+        <Reveal>
+          <MagneticCard className="glass rounded-3xl p-6 md:p-8">
+            <div className="grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
             <div className="inline-flex size-14 items-center justify-center rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-muted)] text-[var(--accent)]">
               <GraduationCap className="size-7" />
             </div>
@@ -37,8 +39,9 @@ export function Education({ id, profile }: EducationProps) {
                 đồng thời mình chủ động mở rộng qua các dự án cá nhân web/app để tăng
                 năng lực triển khai thực tế.
               </p>
+              </div>
             </div>
-          </div>
+          </MagneticCard>
         </Reveal>
       </div>
     </section>

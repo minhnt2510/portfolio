@@ -3,6 +3,7 @@ import { CalendarDays, House, MapPin, Sparkles } from "lucide-react";
 import type { ProfileData } from "@/data/profile";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
+import { MagneticCard } from "@/components/Effects";
 
 type AboutProps = {
   id: string;
@@ -22,14 +23,16 @@ export function About({ id, profile }: AboutProps) {
         </Reveal>
 
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <Reveal className="glass rounded-3xl p-6 md:p-8">
-            <div className="space-y-4 text-[var(--text-muted)]">
+          <Reveal>
+            <MagneticCard className="glass h-full rounded-3xl p-6 md:p-8">
+              <div className="space-y-4 text-[var(--text-muted)]">
               {profile.aboutParagraphs.map((paragraph) => (
                 <p key={paragraph} className="text-base leading-relaxed md:text-lg">
                   {paragraph}
                 </p>
               ))}
-            </div>
+              </div>
+            </MagneticCard>
           </Reveal>
 
           <Reveal delay={0.05} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -70,7 +73,7 @@ function InfoCard({
   value: string;
 }) {
   return (
-    <article className="glass rounded-2xl p-5">
+    <MagneticCard className="glass h-full rounded-2xl p-5">
       <div className="inline-flex size-9 items-center justify-center rounded-xl border border-[var(--surface-border)] bg-[var(--surface-muted)] text-[var(--accent)]">
         {icon}
       </div>
@@ -78,6 +81,6 @@ function InfoCard({
         {label}
       </p>
       <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">{value}</p>
-    </article>
+    </MagneticCard>
   );
 }
