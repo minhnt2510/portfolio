@@ -5,7 +5,7 @@ import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { CVSection } from "@/components/CVSection";
 import { Education } from "@/components/Education";
-import { AnimatedBackground, CursorGlow } from "@/components/Effects";
+import { AnimatedBackground, CursorGlow, SparkleTrail } from "@/components/Effects";
 import { Footer } from "@/components/Footer";
 import { FunFacts } from "@/components/FunFacts";
 import { Hero } from "@/components/Hero";
@@ -27,9 +27,7 @@ export function AllAboutMePage() {
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
     }
-    return window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light"
-      : "dark";
+    return "dark"; // Always default to dark on first visit
   });
 
   useEffect(() => {
@@ -93,6 +91,7 @@ export function AllAboutMePage() {
     <div className="relative min-h-screen overflow-x-clip bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors duration-500">
       <AnimatedBackground />
       <CursorGlow />
+      <SparkleTrail />
 
       <Navbar
         links={navLinks}

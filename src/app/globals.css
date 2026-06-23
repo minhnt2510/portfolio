@@ -22,13 +22,13 @@
 }
 
 .dark {
-  --page-bg: #050a16;
-  --text-primary: #f3f7ff;
+  --page-bg: #03070f;
+  --text-primary: #f0f5ff;
   --text-muted: #b3c0e0;
-  --text-dim: #90a0c6;
-  --surface: rgba(11, 19, 38, 0.72);
-  --surface-muted: rgba(25, 36, 62, 0.52);
-  --surface-border: rgba(122, 149, 214, 0.24);
+  --text-dim: #7a8eb8;
+  --surface: rgba(8, 15, 32, 0.75);
+  --surface-muted: rgba(18, 28, 55, 0.58);
+  --surface-border: rgba(100, 130, 210, 0.2);
   --accent: #7b9fff;
   --accent-2: #32d5ff;
 }
@@ -71,13 +71,14 @@ code {
 .glass {
   border: 1px solid var(--surface-border);
   background: var(--surface);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 .btn-primary {
   border-radius: 999px;
   border: 1px solid transparent;
-  padding: 0.68rem 1.2rem;
+  padding: 0.68rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: white;
@@ -90,25 +91,64 @@ code {
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 18px 38px -24px color-mix(in srgb, var(--accent) 70%, transparent);
-  filter: saturate(112%);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -20px color-mix(in srgb, var(--accent) 70%, transparent);
+  filter: saturate(115%) brightness(1.05);
 }
 
 .btn-secondary {
   border-radius: 999px;
   border: 1px solid var(--surface-border);
   background: var(--surface-muted);
-  padding: 0.68rem 1.2rem;
+  padding: 0.68rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
-  transition: transform 240ms ease, background-color 240ms ease;
+  transition: transform 240ms ease, background-color 240ms ease, box-shadow 240ms ease;
 }
 
 .btn-secondary:hover {
-  transform: translateY(-1px);
-  background: color-mix(in srgb, var(--surface-muted) 84%, var(--accent) 16%);
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--surface-muted) 80%, var(--accent) 20%);
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+/* Animated gradient for hero text */
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient-x {
+  animation: gradient-x 4s ease infinite;
+  background-size: 200% 200%;
+}
+
+/* Shimmer effect for loading states */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-muted) 25%,
+    color-mix(in srgb, var(--accent) 10%, var(--surface-muted)) 50%,
+    var(--surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.2s infinite;
+}
+
+/* Fade in utility */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease both;
 }
 
 @media (max-width: 768px) {

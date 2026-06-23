@@ -18,6 +18,7 @@ export type ProfileData = {
   studyPeriod: string;
   focus: string;
   tagline: string;
+  motto: string;
   intro: string;
   github: string;
   linkedin: string;
@@ -54,9 +55,10 @@ export const profile: ProfileData = {
   studyPeriod: "2022 - 2026",
   focus: "Full-Stack Web Developer",
   tagline:
-    "Full-stack developer xây dựng hệ thống web từ frontend đến backend, microservices, CI/CD và cloud deployment.",
+    "Từ pixel tới production — mình quan tâm cả hai đầu và mọi thứ ở giữa.",
+  motto: "a developer, not a coder.",
   intro:
-    "Mình theo đuổi hướng phát triển full product: từ giao diện tới API, từ monolith tới microservices, từ ý tưởng tới production.",
+    "Code là phương tiện. Mục tiêu là hệ thống chạy được, maintain được, và người dùng thực sự dùng.",
   github: "https://github.com/minhnt2510",
   linkedin: "https://linkedin.com/in/1000kgminh",
   portfolio: "https://tanminh.pages.dev",

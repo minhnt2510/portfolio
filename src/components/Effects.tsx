@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 /**
  * Soft glowing orb that follows the mouse cursor on desktop.
@@ -16,7 +16,6 @@ export function CursorGlow() {
   const [isTouch, setIsTouch] = useState(true);
 
   useEffect(() => {
-    // Detect touch device
     const isTouchDevice =
       "ontouchstart" in window || navigator.maxTouchPoints > 0;
     setIsTouch(isTouchDevice);
@@ -34,13 +33,12 @@ export function CursorGlow() {
     document.addEventListener("mouseleave", onLeave);
     document.addEventListener("mouseenter", onEnter);
 
-    // Smooth lerp animation loop
     const animate = () => {
-      pos.current.x += (mouse.current.x - pos.current.x) * 0.12;
-      pos.current.y += (mouse.current.y - pos.current.y) * 0.12;
+      pos.current.x += (mouse.current.x - pos.current.x) * 0.1;
+      pos.current.y += (mouse.current.y - pos.current.y) * 0.1;
 
       if (glowRef.current) {
-        glowRef.current.style.transform = `translate(${pos.current.x - 200}px, ${pos.current.y - 200}px)`;
+        glowRef.current.style.transform = `translate(${pos.current.x - 250}px, ${pos.current.y - 250}px)`;
       }
       raf.current = requestAnimationFrame(animate);
     };
@@ -59,22 +57,21 @@ export function CursorGlow() {
   return (
     <div
       ref={glowRef}
-      className="pointer-events-none fixed top-0 left-0 z-[9999] transition-opacity duration-500"
+      className="pointer-events-none fixed top-0 left-0 z-[9999] transition-opacity duration-700"
       style={{ opacity: visible ? 1 : 0 }}
     >
-      <div className="h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,_rgba(123,159,255,0.12)_0%,_rgba(50,213,255,0.06)_35%,_transparent_70%)]" />
+      <div className="h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,_rgba(123,159,255,0.14)_0%,_rgba(50,213,255,0.07)_35%,_transparent_70%)]" />
     </div>
   );
 }
 
 /**
  * Interactive card wrapper with magnetic tilt effect on hover (desktop only).
- * On mobile, just renders children normally.
  */
 export function MagneticCard({
   children,
   className = "",
-  intensity = 8,
+  intensity = 7,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -83,6 +80,7 @@ export function MagneticCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState("");
   const [glowPos, setGlowPos] = useState({ x: 50, y: 50 });
+  const [isHovered, setIsHovered] = useState(false);
 
   const handleMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -94,7 +92,7 @@ export function MagneticCard({
       const rotateX = (0.5 - y) * intensity;
       const rotateY = (x - 0.5) * intensity;
       setTransform(
-        `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`,
+        `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`,
       );
       setGlowPos({ x: x * 100, y: y * 100 });
     },
@@ -104,6 +102,11 @@ export function MagneticCard({
   const handleLeave = useCallback(() => {
     setTransform("");
     setGlowPos({ x: 50, y: 50 });
+    setIsHovered(false);
+  }, []);
+
+  const handleEnter = useCallback(() => {
+    setIsHovered(true);
   }, []);
 
   return (
@@ -111,17 +114,19 @@ export function MagneticCard({
       ref={cardRef}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className={className}
+      onMouseEnter={handleEnter}
+      className={`relative ${className}`}
       style={{
         transform: transform || undefined,
-        transition: transform ? "transform 0.1s ease-out" : "transform 0.4s ease-out",
+        transition: transform ? "transform 0.08s ease-out" : "transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)",
       }}
     >
       {/* Hover glow overlay */}
       <div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-400"
         style={{
-          background: `radial-gradient(circle at ${glowPos.x}% ${glowPos.y}%, rgba(123,159,255,0.12), transparent 60%)`,
+          background: `radial-gradient(circle at ${glowPos.x}% ${glowPos.y}%, rgba(123,159,255,0.15), transparent 55%)`,
+          opacity: isHovered ? 1 : 0,
         }}
       />
       {children}
@@ -130,37 +135,238 @@ export function MagneticCard({
 }
 
 /**
- * Floating animated background orbs that drift slowly.
+ * Floating animated background orbs — richer set for more visual depth.
  */
 export function AnimatedBackground() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      {/* Top-left blue orb */}
       <motion.div
         animate={{
-          x: [0, 80, -40, 0],
-          y: [0, -60, 40, 0],
-          scale: [1, 1.15, 0.95, 1],
+          x: [0, 90, -50, 20, 0],
+          y: [0, -70, 50, -20, 0],
+          scale: [1, 1.2, 0.9, 1.05, 1],
         }}
-        transition={{ duration: 20, ease: "easeInOut", repeat: Infinity }}
-        className="absolute top-[-16rem] left-[-8rem] h-[34rem] w-[34rem] rounded-full bg-[var(--accent)] opacity-[0.15] blur-[140px]"
+        transition={{ duration: 22, ease: "easeInOut", repeat: Infinity }}
+        className="absolute top-[-18rem] left-[-10rem] h-[38rem] w-[38rem] rounded-full bg-[var(--accent)] opacity-[0.18] blur-[150px]"
       />
+      {/* Bottom-right cyan orb */}
       <motion.div
         animate={{
-          x: [0, -60, 50, 0],
-          y: [0, 70, -50, 0],
-          scale: [1, 0.9, 1.1, 1],
+          x: [0, -70, 55, -15, 0],
+          y: [0, 80, -55, 25, 0],
+          scale: [1, 0.88, 1.15, 0.97, 1],
         }}
-        transition={{ duration: 25, ease: "easeInOut", repeat: Infinity }}
-        className="absolute right-[-12rem] bottom-[-12rem] h-[36rem] w-[36rem] rounded-full bg-[var(--accent-2)] opacity-[0.15] blur-[150px]"
+        transition={{ duration: 28, ease: "easeInOut", repeat: Infinity, delay: 2 }}
+        className="absolute right-[-14rem] bottom-[-14rem] h-[40rem] w-[40rem] rounded-full bg-[var(--accent-2)] opacity-[0.16] blur-[160px]"
       />
+      {/* Center purple mid orb */}
       <motion.div
         animate={{
-          x: [0, 40, -30, 0],
-          y: [0, -40, 60, 0],
+          x: [0, 50, -35, 15, 0],
+          y: [0, -50, 65, -20, 0],
+          scale: [1, 1.1, 0.95, 1.08, 1],
         }}
-        transition={{ duration: 30, ease: "easeInOut", repeat: Infinity }}
-        className="absolute top-1/2 left-1/3 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] opacity-[0.08] blur-[120px]"
+        transition={{ duration: 32, ease: "easeInOut", repeat: Infinity, delay: 5 }}
+        className="absolute top-1/2 left-1/3 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] opacity-[0.1] blur-[130px]"
+      />
+      {/* Extra top-right faint orb */}
+      <motion.div
+        animate={{
+          x: [0, -40, 30, 0],
+          y: [0, 45, -30, 0],
+          scale: [1, 0.92, 1.08, 1],
+        }}
+        transition={{ duration: 18, ease: "easeInOut", repeat: Infinity, delay: 8 }}
+        className="absolute top-[10%] right-[-6rem] h-[22rem] w-[22rem] rounded-full bg-[var(--accent)] opacity-[0.1] blur-[120px]"
       />
     </div>
   );
 }
+
+/**
+ * Scroll-based parallax wrapper — children move at a slower rate than the page scroll.
+ */
+export function ParallaxWrap({
+  children,
+  speed = 0.25,
+  className = "",
+}: {
+  children: React.ReactNode;
+  speed?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+
+  return (
+    <div ref={ref} className={`overflow-hidden ${className}`}>
+      <motion.div style={{ y }}>{children}</motion.div>
+    </div>
+  );
+}
+
+/**
+ * Animated counter that counts up to a target number when in view.
+ */
+export function CountUp({ target, suffix = "" }: { target: number; suffix?: string }) {
+  const [count, setCount] = useState(0);
+  const [started, setStarted] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting && !started) setStarted(true); },
+      { threshold: 0.5 },
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [started]);
+
+  useEffect(() => {
+    if (!started) return;
+    let frame = 0;
+    const duration = 1400;
+    const fps = 60;
+    const totalFrames = Math.round((duration / 1000) * fps);
+    const timer = setInterval(() => {
+      frame++;
+      const progress = frame / totalFrames;
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(eased * target));
+      if (frame >= totalFrames) clearInterval(timer);
+    }, 1000 / fps);
+    return () => clearInterval(timer);
+  }, [started, target]);
+
+  return <span ref={ref}>{count}{suffix}</span>;
+}
+
+/**
+ * SparkleTrail — tiny glowing stars that spawn at cursor position and drift upward.
+ * Only on desktop, hidden on touch.
+ */
+type Sparkle = {
+  id: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  size: number;
+  hue: number;
+};
+
+export function SparkleTrail() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sparkles = useRef<Sparkle[]>([]);
+  const mouse = useRef({ x: -999, y: -999 });
+  const raf = useRef<number>(0);
+  const [isTouch, setIsTouch] = useState(true);
+  const idCounter = useRef(0);
+
+  useEffect(() => {
+    const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    setIsTouch(isTouchDevice);
+    if (isTouchDevice) return;
+
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const onMove = (e: MouseEvent) => {
+      mouse.current = { x: e.clientX, y: e.clientY };
+      // Spawn 2-3 sparkles per move event
+      const count = 2 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < count; i++) {
+        sparkles.current.push({
+          id: idCounter.current++,
+          x: e.clientX + (Math.random() - 0.5) * 12,
+          y: e.clientY + (Math.random() - 0.5) * 12,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -1.2 - Math.random() * 1.8,
+          life: 1,
+          size: 2.5 + Math.random() * 3.5,
+          hue: Math.random() * 60 + 200, // blue-cyan range
+        });
+      }
+      // Keep max 80 sparkles
+      if (sparkles.current.length > 80) {
+        sparkles.current = sparkles.current.slice(-80);
+      }
+    };
+
+    window.addEventListener("mousemove", onMove);
+
+    const draw = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      sparkles.current = sparkles.current
+        .map((s) => ({
+          ...s,
+          x: s.x + s.vx,
+          y: s.y + s.vy,
+          vy: s.vy - 0.03,
+          life: s.life - 0.04,
+        }))
+        .filter((s) => s.life > 0);
+
+      for (const s of sparkles.current) {
+        const alpha = s.life;
+        const r = s.size * s.life;
+        // Draw 4-point star
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = `hsl(${s.hue}, 100%, 72%)`;
+        ctx.shadowBlur = 6;
+        ctx.shadowColor = `hsl(${s.hue}, 100%, 80%)`;
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.life * 6);
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const angle = (i / 4) * Math.PI * 2;
+          const outerX = Math.cos(angle) * r;
+          const outerY = Math.sin(angle) * r;
+          const innerAngle = angle + Math.PI / 4;
+          const innerX = Math.cos(innerAngle) * (r * 0.38);
+          const innerY = Math.sin(innerAngle) * (r * 0.38);
+          if (i === 0) ctx.moveTo(outerX, outerY);
+          else ctx.lineTo(outerX, outerY);
+          ctx.lineTo(innerX, innerY);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      raf.current = requestAnimationFrame(draw);
+    };
+
+    raf.current = requestAnimationFrame(draw);
+
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(raf.current);
+    };
+  }, []);
+
+  if (isTouch) return null;
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none fixed inset-0 z-[9997]"
+      style={{ width: "100vw", height: "100vh" }}
+    />
+  );
+}
+
