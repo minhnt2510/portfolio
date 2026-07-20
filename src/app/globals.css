@@ -113,7 +113,44 @@ code {
   box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
-/* Animated gradient for hero text */
+/* ─── Background Orbs (GPU-composited CSS animations) ─── */
+@keyframes orb-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(90px, -70px) scale(1.2); }
+  50% { transform: translate(-50px, 50px) scale(0.9); }
+  75% { transform: translate(20px, -20px) scale(1.05); }
+}
+@keyframes orb-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-70px, 80px) scale(0.88); }
+  50% { transform: translate(55px, -55px) scale(1.15); }
+  75% { transform: translate(-15px, 25px) scale(0.97); }
+}
+@keyframes orb-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(50px, -50px) scale(1.1); }
+  50% { transform: translate(-35px, 65px) scale(0.95); }
+  75% { transform: translate(15px, -20px) scale(1.08); }
+}
+@keyframes orb-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, 45px) scale(0.92); }
+  66% { transform: translate(30px, -30px) scale(1.08); }
+}
+
+.animate-orb-1 { animation: orb-1 22s ease-in-out infinite; will-change: transform; }
+.animate-orb-2 { animation: orb-2 28s ease-in-out infinite; will-change: transform; }
+.animate-orb-3 { animation: orb-3 32s ease-in-out infinite; will-change: transform; }
+.animate-orb-4 { animation: orb-4 18s ease-in-out infinite; will-change: transform; }
+
+/* ─── Shooting Stars ─── */
+@keyframes shooting-star {
+  0% { transform: translateX(0) translateY(0) rotate(-35deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateX(-600px) translateY(400px) rotate(-35deg); opacity: 0; }
+}
+
+/* ─── Animated gradient for hero text ─── */
 @keyframes gradient-x {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -124,7 +161,7 @@ code {
   background-size: 200% 200%;
 }
 
-/* Shimmer effect for loading states */
+/* ─── Shimmer effect for loading states ─── */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -141,7 +178,7 @@ code {
   animation: shimmer 2.2s infinite;
 }
 
-/* Fade in utility */
+/* ─── Fade in utility ─── */
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
@@ -149,6 +186,62 @@ code {
 
 .animate-fade-in {
   animation: fade-in 0.6s ease both;
+}
+
+/* ─── Noise texture overlay ─── */
+.noise-overlay::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 9996;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ─── Glass enhancement ─── */
+.glass {
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ─── Reduced blur on mobile for performance ─── */
+@media (max-width: 768px) {
+  .glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* ─── Section transitions ─── */
+.section-gradient {
+  position: relative;
+}
+.section-gradient::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  opacity: 0.3;
+}
+
+/* ─── Pulse glow for interactive elements ─── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 30%, transparent); }
+  50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
 }
 
 @media (max-width: 768px) {

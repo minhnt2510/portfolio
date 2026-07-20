@@ -76,6 +76,12 @@ export function Projects({ id, items }: ProjectsProps) {
   );
 }
 
+const iconGradients: Record<ProjectItem["type"], string> = {
+  Team: "from-violet-500 to-purple-500",
+  Personal: "from-[var(--accent)] to-[var(--accent-2)]",
+  Academic: "from-emerald-400 to-teal-400",
+};
+
 function ProjectCard({
   project,
   compact = false,
@@ -87,13 +93,18 @@ function ProjectCard({
 
   return (
     <MagneticCard
-      className={`group flex h-full flex-col glass rounded-3xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_54px_-32px_rgba(91,130,255,0.7)] ${
+      className={`group relative flex h-full flex-col glass rounded-3xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_54px_-32px_rgba(91,130,255,0.7)] ${
         project.featured ? "ring-1 ring-[var(--accent)]/15 p-6" : "p-5"
       }`}
     >
+      {/* Animated border glow on hover */}
+      <div className="pointer-events-none absolute inset-0 -z-10 rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+        <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[var(--accent)]/20 via-transparent to-[var(--accent-2)]/20 blur-sm" />
+      </div>
+
       {/* Header row */}
       <div className="mb-4 flex items-center justify-between gap-3">
-        <span className="inline-flex size-9 items-center justify-center rounded-xl border border-[var(--surface-border)] bg-[var(--surface-muted)] text-[var(--accent)]">
+        <span className={`inline-flex size-9 items-center justify-center rounded-xl border border-[var(--surface-border)] bg-gradient-to-br ${iconGradients[project.type]} text-white shadow-lg`}>
           <CodeXml className="size-4" />
         </span>
         <div className="flex items-center gap-2">

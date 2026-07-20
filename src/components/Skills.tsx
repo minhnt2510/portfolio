@@ -90,7 +90,9 @@ function SkillBar({ skill }: { skill: SkillItem }) {
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--surface-muted)]">
         <div
-          className={`h-full rounded-full bg-gradient-to-r ${meta.color} transition-all duration-1000 ease-out`}
+          className={`h-full rounded-full bg-gradient-to-r ${meta.color} transition-all duration-1000 ease-out ${
+            filled && skill.familiarity === "Working Daily" ? "animate-gradient-x bg-[length:200%_auto]" : ""
+          }`}
           style={{ width: filled ? meta.width : "0%" }}
         />
       </div>

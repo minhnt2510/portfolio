@@ -5,7 +5,7 @@ import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { CVSection } from "@/components/CVSection";
 import { Education } from "@/components/Education";
-import { AnimatedBackground, CursorGlow, SparkleTrail } from "@/components/Effects";
+import { AnimatedBackground, CursorGlow, FallingStars, SparkleTrail } from "@/components/Effects";
 import { Footer } from "@/components/Footer";
 import { FunFacts } from "@/components/FunFacts";
 import { Hero } from "@/components/Hero";
@@ -92,6 +92,9 @@ export function AllAboutMePage() {
       <AnimatedBackground />
       <CursorGlow />
       <SparkleTrail />
+      <FallingStars />
+
+      <div className="noise-overlay" />
 
       <Navbar
         links={navLinks}

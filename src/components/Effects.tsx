@@ -135,50 +135,31 @@ export function MagneticCard({
 }
 
 /**
- * Floating animated background orbs — richer set for more visual depth.
+ * Floating animated background orbs — CSS keyframes for GPU-composited performance.
+ * Replaced framer-motion JS animations to fix mobile jank.
  */
 export function AnimatedBackground() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* Top-left blue orb */}
-      <motion.div
-        animate={{
-          x: [0, 90, -50, 20, 0],
-          y: [0, -70, 50, -20, 0],
-          scale: [1, 1.2, 0.9, 1.05, 1],
-        }}
-        transition={{ duration: 22, ease: "easeInOut", repeat: Infinity }}
-        className="absolute top-[-18rem] left-[-10rem] h-[38rem] w-[38rem] rounded-full bg-[var(--accent)] opacity-[0.18] blur-[150px]"
+      <div
+        className="animate-orb-1 absolute top-[-18rem] left-[-10rem] h-[38rem] w-[38rem] rounded-full bg-[var(--accent)] opacity-[0.18] blur-[150px]"
+        style={{ willChange: "transform" }}
       />
       {/* Bottom-right cyan orb */}
-      <motion.div
-        animate={{
-          x: [0, -70, 55, -15, 0],
-          y: [0, 80, -55, 25, 0],
-          scale: [1, 0.88, 1.15, 0.97, 1],
-        }}
-        transition={{ duration: 28, ease: "easeInOut", repeat: Infinity, delay: 2 }}
-        className="absolute right-[-14rem] bottom-[-14rem] h-[40rem] w-[40rem] rounded-full bg-[var(--accent-2)] opacity-[0.16] blur-[160px]"
+      <div
+        className="animate-orb-2 absolute right-[-14rem] bottom-[-14rem] h-[40rem] w-[40rem] rounded-full bg-[var(--accent-2)] opacity-[0.16] blur-[160px]"
+        style={{ willChange: "transform" }}
       />
       {/* Center purple mid orb */}
-      <motion.div
-        animate={{
-          x: [0, 50, -35, 15, 0],
-          y: [0, -50, 65, -20, 0],
-          scale: [1, 1.1, 0.95, 1.08, 1],
-        }}
-        transition={{ duration: 32, ease: "easeInOut", repeat: Infinity, delay: 5 }}
-        className="absolute top-1/2 left-1/3 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] opacity-[0.1] blur-[130px]"
+      <div
+        className="animate-orb-3 absolute top-1/2 left-1/3 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] opacity-[0.1] blur-[130px]"
+        style={{ willChange: "transform" }}
       />
       {/* Extra top-right faint orb */}
-      <motion.div
-        animate={{
-          x: [0, -40, 30, 0],
-          y: [0, 45, -30, 0],
-          scale: [1, 0.92, 1.08, 1],
-        }}
-        transition={{ duration: 18, ease: "easeInOut", repeat: Infinity, delay: 8 }}
-        className="absolute top-[10%] right-[-6rem] h-[22rem] w-[22rem] rounded-full bg-[var(--accent)] opacity-[0.1] blur-[120px]"
+      <div
+        className="animate-orb-4 absolute top-[10%] right-[-6rem] h-[22rem] w-[22rem] rounded-full bg-[var(--accent)] opacity-[0.1] blur-[120px]"
+        style={{ willChange: "transform" }}
       />
     </div>
   );
@@ -365,6 +346,143 @@ export function SparkleTrail() {
     <canvas
       ref={canvasRef}
       className="pointer-events-none fixed inset-0 z-[9997]"
+      style={{ width: "100vw", height: "100vh" }}
+    />
+  );
+}
+
+/**
+ * FallingStars — shooting stars that streak across the sky.
+ * Canvas-based, works on both desktop and mobile (with reduced rate on mobile).
+ */
+type Star = {
+  x: number;
+  y: number;
+  length: number;
+  speed: number;
+  angle: number;
+  opacity: number;
+  hue: number;
+  size: number;
+};
+
+export function FallingStars() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stars = useRef<Star[]>([]);
+  const raf = useRef<number>(0);
+  const lastSpawn = useRef(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    setIsMobile(isTouchDevice);
+
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const spawnStar = () => {
+      const angle = -25 + (Math.random() - 0.5) * 20;
+      const rad = (angle * Math.PI) / 180;
+      stars.current.push({
+        x: canvas!.width * (0.5 + Math.random() * 0.5),
+        y: -10 - Math.random() * 100,
+        length: 120 + Math.random() * 180,
+        speed: 4 + Math.random() * 6,
+        angle: rad,
+        opacity: 0.3 + Math.random() * 0.7,
+        hue: 200 + Math.random() * 60,
+        size: 1 + Math.random() * 1.5,
+      });
+    };
+
+    const draw = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const now = Date.now();
+      const spawnInterval = isMobile ? 3000 : 1800;
+      if (now - lastSpawn.current > spawnInterval + Math.random() * 2000) {
+        spawnStar();
+        if (!isMobile && Math.random() > 0.6) spawnStar();
+        lastSpawn.current = now;
+      }
+
+      if (stars.current.length > 8) {
+        stars.current = stars.current.slice(-8);
+      }
+
+      stars.current = stars.current
+        .map((s) => ({
+          ...s,
+          x: s.x + Math.cos(s.angle) * s.speed,
+          y: s.y + Math.sin(s.angle) * s.speed,
+          opacity: s.opacity - 0.005,
+        }))
+        .filter((s) => s.opacity > 0 && s.y < canvas.height + 50);
+
+      for (const s of stars.current) {
+        const tailX = s.x - Math.cos(s.angle) * s.length;
+        const tailY = s.y - Math.sin(s.angle) * s.length;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, s.opacity);
+
+        const gradient = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+        gradient.addColorStop(0, `hsla(${s.hue}, 100%, 85%, ${s.opacity})`);
+        gradient.addColorStop(0.3, `hsla(${s.hue}, 100%, 70%, ${s.opacity * 0.6})`);
+        gradient.addColorStop(1, `hsla(${s.hue}, 100%, 60%, 0)`);
+
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = s.size;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        // Outer glow
+        ctx.strokeStyle = `hsla(${s.hue}, 100%, 80%, ${s.opacity * 0.25})`;
+        ctx.lineWidth = s.size * 4;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        // Bright head
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = `hsla(${s.hue}, 100%, 80%, 0.8)`;
+        ctx.fillStyle = `hsla(${s.hue}, 100%, 95%, ${s.opacity})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      raf.current = requestAnimationFrame(draw);
+    };
+
+    raf.current = requestAnimationFrame(draw);
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(raf.current);
+    };
+  }, [isMobile]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none fixed inset-0 z-0"
       style={{ width: "100vw", height: "100vh" }}
     />
   );
