@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "@fontsource/be-vietnam-pro/400.css";
 import "@fontsource/be-vietnam-pro/500.css";
 import "@fontsource/be-vietnam-pro/600.css";
-import "@fontsource/be-vietnam-pro/700.css";
-import "@fontsource/be-vietnam-pro/800.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/space-grotesk/500.css";
@@ -12,19 +10,19 @@ import "@fontsource/space-grotesk/600.css";
 import "@fontsource/space-grotesk/700.css";
 
 export const metadata: Metadata = {
-  title: "Nguyễn Tấn Minh | All About Me",
+  title: "Nguyen Tan Minh — Full-Stack Developer",
   description:
-    "Personal website của Nguyễn Tấn Minh: hành trình học IT, kỹ năng, project và định hướng phát triển Web/App Developer.",
+    "Nguyen Tan Minh (minhnt2510) — full-stack developer from Ho Chi Minh City building React interfaces, Node/NestJS APIs and real-time systems. From pixel to production.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#04050a",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" className="h-full dark antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="dark antialiased">
+      <body>{children}</body>
     </html>
   );
 }

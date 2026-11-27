@@ -1,5 +1,5 @@
-import { AllAboutMePage } from "@/components/AllAboutMePage";
+import Experience from "@/components/Experience";
 
 export default function Home() {
-  return <AllAboutMePage />;
+  return <Experience />;
 }

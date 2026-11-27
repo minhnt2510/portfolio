@@ -1,33 +1,44 @@
-# Personal Portfolio
+# Nguyen Tan Minh — 3D Portfolio
 
-Welcome to my personal portfolio website!
+Live: https://tanminh.pages.dev
 
-## 🌐 Live Demo
-
-Check out the live website here: **[https://tanminh.pages.dev/](https://tanminh.pages.dev/)**
-
-## 🛠️ Tech Stack
-
-This project is built with:
-- [Next.js 16](https://nextjs.org/)
-- [React 19](https://react.dev/)
-- [Tailwind CSS v4](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-
-## 🚀 Getting Started
-
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 — add `?skip` to the URL to skip the intro while developing.
 
-You can start editing the page by modifying `src/app/page.tsx` (or `app/page.tsx`). The page auto-updates as you edit the file.
+## What's inside
+
+| Piece | Libraries |
+| --- | --- |
+| Cinematic intro (film-leader countdown → 3D film reel → 3D "WELCOME") | three, @react-three/fiber, drei (Text3D, Stars, Sparkles), @react-three/postprocessing |
+| Hanging ID card you can grab & throw, padlock to lock it, hover-scan → hero form | @react-three/rapier (rope physics), meshline, custom GLSL shader |
+| Nebula background reacting to scroll + music | custom fragment shader |
+| 3D tech sphere | drei Text / Billboard / MeshDistortMaterial |
+| Smooth scroll + scroll-driven scenes | lenis, gsap + ScrollTrigger |
+| Custom glowing cursor, magnetic buttons, 3D tilt cards | canvas 2D + gsap |
+
+## Editing content
+
+Everything you'd want to change is in `src/data/`:
+
+- `profile.ts` – name, links, origin story, stats, superpowers, education
+- `projects.ts` – missions (projects)
+- `journey.ts` – timeline episodes
+- `skills.ts` – skills + words in the 3D sphere
+- `media.ts` – intro/hero videos (Mixkit, streamed) and the music track
+
+Card images: `public/images/avatar-card.jpg` (normal) and `public/images/avatar-hero.jpg` (hero form revealed by the scan).
+
+## Music ("Timeless")
+
+Drop your own copy as `public/music/timeless.mp3` → it plays locally and the visuals react to the beat.
+Without that file, the music dock falls back to the official YouTube video (shown as a small player in the dock).
+
+## Build / deploy
+
+`npm run build` exports a static site to `out/` (Cloudflare Pages ready).

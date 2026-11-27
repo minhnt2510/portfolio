@@ -1,82 +1,94 @@
-export type SkillItem = {
-  name: string;
-  familiarity: "Comfortable" | "Working Daily" | "Growing";
+export type Level = "Daily driver" | "Confident" | "Leveling up";
+
+export type Arsenal = {
+  category: string;
+  icon: string;
+  blurb: string;
+  skills: { name: string; level: Level }[];
 };
 
-export type SkillGroup = {
-  category:
-    | "Frontend"
-    | "Backend"
-    | "Database"
-    | "DevOps & Cloud"
-    | "Tools & Testing"
-    | "Mobile";
-  skills: SkillItem[];
-};
-
-export const skillGroups: SkillGroup[] = [
+export const arsenal: Arsenal[] = [
   {
     category: "Frontend",
+    icon: "◐",
+    blurb: "Interfaces that feel instant.",
     skills: [
-      { name: "TypeScript / JavaScript", familiarity: "Working Daily" },
-      { name: "ReactJS (Hooks, Context API)", familiarity: "Working Daily" },
-      { name: "React Router V6", familiarity: "Working Daily" },
-      { name: "TanStack React Query", familiarity: "Comfortable" },
-      { name: "React Hook Form + Yup", familiarity: "Comfortable" },
-      { name: "Tailwind CSS", familiarity: "Working Daily" },
-      { name: "Vite", familiarity: "Comfortable" },
-      { name: "Axios / Interceptors", familiarity: "Working Daily" },
+      { name: "TypeScript / JavaScript", level: "Daily driver" },
+      { name: "React (Hooks, Context)", level: "Daily driver" },
+      { name: "Next.js", level: "Confident" },
+      { name: "Tailwind CSS", level: "Daily driver" },
+      { name: "TanStack Query", level: "Confident" },
+      { name: "React Hook Form + Yup", level: "Confident" },
+      { name: "Three.js / R3F", level: "Leveling up" },
     ],
   },
   {
     category: "Backend",
+    icon: "⌘",
+    blurb: "APIs with clear contracts.",
     skills: [
-      { name: "Node.js", familiarity: "Working Daily" },
-      { name: "Express.js", familiarity: "Working Daily" },
-      { name: "NestJS", familiarity: "Comfortable" },
-      { name: "REST API Design", familiarity: "Working Daily" },
-      { name: "JWT / OAuth 2.0", familiarity: "Comfortable" },
-      { name: "Socket.IO / WebSocket", familiarity: "Comfortable" },
-      { name: "Middleware & Guards", familiarity: "Comfortable" },
-      { name: "Swagger / OpenAPI", familiarity: "Growing" },
+      { name: "Node.js / Express", level: "Daily driver" },
+      { name: "NestJS", level: "Confident" },
+      { name: "REST API design", level: "Daily driver" },
+      { name: "JWT / OAuth 2.0", level: "Confident" },
+      { name: "Socket.IO / WebSocket", level: "Confident" },
+      { name: "Swagger / OpenAPI", level: "Leveling up" },
     ],
   },
   {
-    category: "Database",
+    category: ".NET",
+    icon: "◈",
+    blurb: "Typed APIs, layered by design.",
     skills: [
-      { name: "MongoDB + Mongoose", familiarity: "Working Daily" },
-      { name: "MariaDB / MySQL", familiarity: "Comfortable" },
-      { name: "Redis (Caching)", familiarity: "Growing" },
-      { name: "Schema Design & Indexing", familiarity: "Comfortable" },
+      { name: "C#", level: "Confident" },
+      { name: "ASP.NET Core 8 Web API", level: "Confident" },
+      { name: "Clean Architecture (Domain / Application / Infrastructure / API)", level: "Confident" },
+      { name: "LINQ & pagination patterns", level: "Leveling up" },
+    ],
+  },
+  {
+    category: "Data",
+    icon: "◆",
+    blurb: "Schemas that age well.",
+    skills: [
+      { name: "MongoDB + Mongoose", level: "Daily driver" },
+      { name: "MySQL / MariaDB", level: "Confident" },
+      { name: "Redis caching (Upstash)", level: "Leveling up" },
+      { name: "Schema design & indexing", level: "Confident" },
     ],
   },
   {
     category: "DevOps & Cloud",
+    icon: "▲",
+    blurb: "Works on every machine.",
     skills: [
-      { name: "Docker + Docker Compose", familiarity: "Comfortable" },
-      { name: "GitHub Actions (CI/CD)", familiarity: "Growing" },
-      { name: "Cloudflare Pages / Workers", familiarity: "Comfortable" },
-      { name: "AWS S3 (File Storage)", familiarity: "Growing" },
-      { name: "RabbitMQ (Event Queue)", familiarity: "Growing" },
-      { name: "Microservices Architecture", familiarity: "Comfortable" },
+      { name: "Docker + Compose", level: "Confident" },
+      { name: "GitHub Actions CI/CD", level: "Leveling up" },
+      { name: "Cloudflare Pages / Workers", level: "Confident" },
+      { name: "AWS S3", level: "Leveling up" },
+      { name: "Render · Vercel deploys", level: "Confident" },
+      { name: "RabbitMQ", level: "Leveling up" },
     ],
   },
   {
-    category: "Tools & Testing",
+    category: "Mobile & Tools",
+    icon: "✦",
+    blurb: "Everything else in the belt.",
     skills: [
-      { name: "Git / GitHub", familiarity: "Working Daily" },
-      { name: "Postman / REST Client", familiarity: "Working Daily" },
-      { name: "Vitest + Testing Library", familiarity: "Growing" },
-      { name: "GitHub Copilot / Cursor AI", familiarity: "Working Daily" },
-      { name: "ESLint / Prettier", familiarity: "Comfortable" },
+      { name: "React Native (Expo)", level: "Confident" },
+      { name: "Git / GitHub", level: "Daily driver" },
+      { name: "Postman", level: "Daily driver" },
+      { name: "Vitest + Testing Library", level: "Leveling up" },
+      { name: "Playwright e2e", level: "Leveling up" },
+      { name: "Copilot / Cursor AI", level: "Daily driver" },
     ],
   },
-  {
-    category: "Mobile",
-    skills: [
-      { name: "React Native (Expo)", familiarity: "Comfortable" },
-      { name: "Navigation (Expo Router)", familiarity: "Comfortable" },
-      { name: "Cross-platform UI", familiarity: "Growing" },
-    ],
-  },
+];
+
+// Words orbiting inside the 3D tech sphere.
+export const sphereWords = [
+  "React", "TypeScript", "Next.js", "Node.js", "NestJS", "Express", "MongoDB", "MySQL", "Redis",
+  "Docker", "RabbitMQ", "Socket.IO", "WebRTC", "Tailwind", "Vite", "AWS S3", "Cloudflare", "JWT",
+  "OAuth 2.0", "React Native", "Expo", "Git", "CI/CD", "Zod", "TanStack", "Vitest", "Three.js", "LangChain",
+  "Gemini", "REST", "Postman", "TypeORM", "C#", ".NET 8", "ASP.NET Core", "FFmpeg", "Storybook",
 ];
