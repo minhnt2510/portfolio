@@ -17,6 +17,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   const [scan, setScan] = useState<ScanInfo>({ hovering: false, progress: 0 });
   const [roleIdx, setRoleIdx] = useState(0);
   const [inView, setInView] = useState(true);
+  const [lite] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 760px), (pointer: coarse)").matches);
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
@@ -116,7 +117,7 @@ export default function Hero({ ready }: { ready: boolean }) {
 
       <div className="hero__stage">
         <div className="hero__halo" />
-        {ready && <Lanyard locked={locked} onToggleLock={toggleLock} onScan={setScan} active={inView} />}
+        {ready && (inView || !lite) && <Lanyard locked={locked} onToggleLock={toggleLock} onScan={setScan} active={inView} />}
 
         <div className="hero__hud hero__hud--status mono">
           <span className={`led ${locked ? "led--on" : ""}`} />

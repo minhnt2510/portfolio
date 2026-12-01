@@ -103,6 +103,7 @@ function Cloud({ radius = 3.3 }) {
 export default function TechSphere() {
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [lite] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 760px), (pointer: coarse)").matches);
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
     if (wrap.current) io.observe(wrap.current);
@@ -110,7 +111,8 @@ export default function TechSphere() {
   }, []);
   return (
     <div ref={wrap} className="h-full w-full">
-      <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, typeof window !== "undefined" && window.innerWidth < 760 ? 14.5 : 11], fov: 45 }} frameloop={visible ? "always" : "never"}>
+      {(visible || !lite) && (
+      <Canvas dpr={lite ? 1 : [1, 1.75]} camera={{ position: [0, 0, typeof window !== "undefined" && window.innerWidth < 760 ? 14.5 : 11], fov: 45 }} frameloop={visible ? "always" : "never"}>
         <ambientLight intensity={0.6} />
         <pointLight position={[5, 5, 5]} intensity={80} color="#5ce1ff" />
         <pointLight position={[-5, -3, 2]} intensity={60} color="#ff3d7f" />
@@ -121,6 +123,7 @@ export default function TechSphere() {
         </Float>
         <Cloud />
       </Canvas>
+      )}
     </div>
   );
 }

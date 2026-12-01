@@ -44,7 +44,7 @@ export default function Lanyard({ locked, onToggleLock, onScan, active = true }:
   return (
     <Canvas
       camera={{ position: [0, 0, 11.5], fov: 25 }}
-      dpr={[1, 1.75]}
+      dpr={typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches ? [1, 1.5] : [1, 1.75]}
       frameloop={active ? "always" : "never"}
       gl={{ alpha: true, antialias: true }}
       style={{ background: "transparent" }}

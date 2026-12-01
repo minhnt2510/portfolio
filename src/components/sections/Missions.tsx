@@ -17,13 +17,15 @@ export default function Missions() {
   const N = missions.length;
 
   useEffect(() => {
+    // "lite" = phones / touch: fewer layers, no idle animation, no snapping
+    const lite = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: root.current,
         start: "top top",
         end: "bottom bottom",
         onUpdate: (self) => (progress.current.target = self.progress),
-        snap: {
+        snap: lite ? undefined : {
           snapTo: 1 / (N - 1),
           duration: { min: 0.25, max: 0.8 },
           delay: 0.08,
@@ -48,8 +50,8 @@ export default function Missions() {
     });
     if (root.current) io.observe(root.current);
 
-    const isMobile = () => window.innerWidth < 760;
     let last = performance.now();
+    let lastP = -1;
     function loop(now: number) {
       if (!visible) {
         raf = 0;
@@ -62,7 +64,10 @@ export default function Missions() {
       pr.current += (pr.target - pr.current) * (1 - Math.pow(0.0008, dt));
       const p = pr.current * (N - 1);
       const t = now / 1000;
-      const m = isMobile();
+      const m = lite;
+      // in lite mode nothing moves while the user isn't scrolling → skip the frame entirely
+      if (m && Math.abs(p - lastP) < 0.0005) return;
+      lastP = p;
       const W = window.innerWidth;
       const H = window.innerHeight;
 
@@ -70,23 +75,28 @@ export default function Missions() {
         if (!el) return;
         const d = i - p; // >0: still coming, <0: already passed
         const ad = Math.abs(d);
-        if (d > 4.5 || d < -1.6) {
-          el.style.visibility = "hidden";
+        const far = m ? d > 2.2 || d < -0.55 : d > 4.5 || d < -1.6;
+        if (far) {
+          if (el.style.display !== "none") el.style.display = "none";
           return;
         }
-        el.style.visibility = "visible";
+        if (el.style.display !== "grid") el.style.display = "grid";
         // snaking path: upcoming shots wait off to alternating sides, then swing in
         const side = Math.sin(i * 2.1 + 0.6);
         const sway = m ? 0.75 : 0.95;
         const x = d > 0 ? side * Math.min(d, 3) * W * sway * (0.6 + 0.4 * Math.sin(d * 1.3 + i)) : d * W * 0.25 * side;
-        const bob = Math.sin(t * 1.3 + i * 1.7) * (m ? 6 : 12) * (1 - Math.min(ad, 1) * 0.3);
+        const bob = m ? 0 : Math.sin(t * 1.3 + i * 1.7) * 12 * (1 - Math.min(ad, 1) * 0.3);
         const y = (d > 0 ? -Math.min(d, 3) * H * (m ? 0.32 : 0.28) * Math.cos(i * 1.3) : -d * H * 0.08) + bob;
-        const z = -d * (m ? 700 : 1000) + (d < 0 ? -d * 600 : 0);
-        const ry = d * (m ? -10 : -22) + Math.sin(t * 0.7 + i) * 2;
-        const rx = Math.cos(t * 0.9 + i) * 2 - d * 4;
-        const rz = Math.sin(d * 1.1 + i) * d * 5;
-        el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
-        const op = d < 0 ? Math.max(0, 1 + d * 1.4) : Math.max(0, 1 - Math.max(0, d - 2.6) * 0.6);
+        const z = -d * (m ? 700 : 1000) + (d < 0 ? -d * (m ? 120 : 600) : 0);
+        const ry = d * (m ? -10 : -22) + (m ? 0 : Math.sin(t * 0.7 + i) * 2);
+        const rz = Math.sin(d * 1.1 + i) * d * (m ? 3 : 5);
+        if (m) {
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+        } else {
+          const rx = Math.cos(t * 0.9 + i) * 2 - d * 4;
+          el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+        }
+        const op = d < 0 ? Math.max(0, 1 + d * (m ? 2 : 1.4)) : Math.max(0, 1 - Math.max(0, d - 2.6) * 0.6);
         el.style.opacity = String(op);
         el.style.setProperty("--dim", String(Math.min(0.75, Math.max(0, d) * 0.28)));
         el.style.zIndex = String(Math.round(500 - d * 50));
@@ -99,8 +109,8 @@ export default function Missions() {
         setActive(a);
       }
       if (stage.current) {
-        stage.current.style.setProperty("--p", String(pr.current));
-        stage.current.style.setProperty("--tilt", String(Math.sin(t * 0.4) * 1.5));
+        stage.current.style.setProperty("--p", pr.current.toFixed(4));
+        if (!m) stage.current.style.setProperty("--tilt", String(Math.sin(t * 0.4) * 1.5));
       }
     }
 
@@ -191,9 +201,7 @@ function Shot({ m, i, refFn, active }: { m: Mission; i: number; refFn: (el: HTML
         {img && imgOk ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="shot__img-bg" src={img} alt="" aria-hidden loading={i < 3 ? "eager" : "lazy"} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="shot__img" src={img} alt={`${m.name} repository card`} loading={i < 3 ? "eager" : "lazy"} onError={() => setImgOk(false)} />
+            <img className="shot__img" src={img} alt={`${m.name} repository card`} loading={i < 2 ? "eager" : "lazy"} decoding="async" width={1200} height={600} onError={() => setImgOk(false)} />
           </>
         ) : (
           <div className="shot__poster">
